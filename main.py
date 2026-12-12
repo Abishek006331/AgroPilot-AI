@@ -18,7 +18,7 @@ from models import (
     create_expense_table,
     create_harvest_table
 )
-from backend.database import get_connection
+from database import get_connection
 
 app = FastAPI(title="AgroPilot AI")
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
