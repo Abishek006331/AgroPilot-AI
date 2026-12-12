@@ -30,87 +30,219 @@ TIMEOUT = 30
 
 
 # ==========================================
-# CUSTOM DESIGN
+# PREMIUM DARK THEME
 # ==========================================
 
 st.markdown("""
 <style>
-    .stApp {
-        background-color: #f5f9f4;
-    }
+/* Main background */
+.stApp {
+    background: #101a16;
+    color: #e6f2e9;
+}
 
+.block-container {
+    max-width: 1400px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* General text */
+.stApp, .stApp p, .stApp label,
+.stApp span, .stApp li {
+    color: #dce9df;
+}
+
+h1, h2, h3, h4 {
+    color: #b8f28b !important;
+    font-weight: 700 !important;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #14271e, #0d1914);
+    border-right: 1px solid #294b36;
+}
+
+[data-testid="stSidebar"] * {
+    color: #e4f3e8 !important;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2 {
+    color: #b8f28b !important;
+}
+
+/* Sidebar navigation */
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    background: #1b3025;
+    padding: 10px 13px;
+    border-radius: 9px;
+    margin-bottom: 5px;
+    border: 1px solid transparent;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: #294b36;
+    border-color: #6cae65;
+}
+
+/* Hero section */
+.hero {
+    background: linear-gradient(120deg, #163b29, #245d3b, #367c49);
+    padding: 32px;
+    border-radius: 20px;
+    border: 1px solid #4b8956;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.hero h1 {
+    color: #d4ffb5 !important;
+    font-size: 38px !important;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    color: #e2f5e5 !important;
+    font-size: 16px;
+}
+
+/* Buttons */
+div.stButton > button,
+div.stFormSubmitButton > button {
+    width: 100%;
+    min-height: 45px;
+    border-radius: 11px;
+    border: 1px solid #57965e;
+    background: linear-gradient(120deg, #276b3d, #39864c);
+    color: white !important;
+    font-weight: 650;
+    transition: 0.2s ease;
+}
+
+div.stButton > button:hover,
+div.stFormSubmitButton > button:hover {
+    background: linear-gradient(120deg, #39864c, #58a85e);
+    border-color: #a8e68c;
+    color: white !important;
+    transform: translateY(-1px);
+}
+
+/* Metric cards */
+[data-testid="stMetric"] {
+    background: linear-gradient(145deg, #1b3025, #203b2b);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #355d40;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+[data-testid="stMetricLabel"] {
+    color: #b8d8bd !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #c6f59c !important;
+}
+
+/* Forms and containers */
+[data-testid="stForm"] {
+    background: #17271f;
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid #35543d;
+}
+
+/* Inputs */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea,
+[data-baseweb="select"] > div {
+    background-color: #20352a !important;
+    color: #f1f8f2 !important;
+    border: 1px solid #42694b !important;
+    border-radius: 9px !important;
+}
+
+.stTextInput input:focus,
+.stNumberInput input:focus,
+.stTextArea textarea:focus {
+    border-color: #a8e68c !important;
+}
+
+/* Select dropdown */
+[data-baseweb="popover"],
+[data-baseweb="menu"] {
+    background: #20352a !important;
+}
+
+[data-baseweb="menu"] * {
+    color: #f1f8f2 !important;
+}
+
+/* Date picker */
+[data-testid="stDateInput"] input {
+    background: #20352a !important;
+    color: white !important;
+}
+
+/* Tables */
+[data-testid="stDataFrame"] {
+    border: 1px solid #35543d;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* File uploader */
+[data-testid="stFileUploader"] {
+    background: #17271f;
+    border: 1px dashed #57965e;
+    border-radius: 13px;
+    padding: 12px;
+}
+
+/* Alerts */
+[data-testid="stAlert"] {
+    background: #20352a;
+    border: 1px solid #42694b;
+    border-radius: 12px;
+}
+
+/* Divider */
+hr {
+    border-color: #35543d !important;
+}
+
+/* Captions */
+.stCaption, [data-testid="stCaptionContainer"] {
+    color: #a8c5ad !important;
+}
+
+/* Links */
+a {
+    color: #b8f28b !important;
+}
+
+/* Mobile responsive */
+@media (max-width: 640px) {
     .block-container {
-        padding-top: 1.5rem;
-        padding-bottom: 3rem;
-        max-width: 1200px;
-    }
-
-    [data-testid="stSidebar"] {
-        background-color: #e8f3e8;
-    }
-
-    h1, h2, h3 {
-        color: #176b38;
-    }
-
-    div.stButton > button,
-    div.stFormSubmitButton > button {
-        width: 100%;
-        min-height: 45px;
-        border-radius: 10px;
-        border: none;
-        background-color: #218c4b;
-        color: white;
-        font-weight: 600;
-    }
-
-    div.stButton > button:hover,
-    div.stFormSubmitButton > button:hover {
-        background-color: #176b38;
-        color: white;
-        border: none;
-    }
-
-    [data-testid="stMetric"] {
-        background-color: white;
-        padding: 16px;
-        border-radius: 12px;
-        border: 1px solid #dcebdc;
-    }
-
-    [data-testid="stForm"] {
-        background-color: white;
-        padding: 18px;
-        border-radius: 12px;
-        border: 1px solid #dcebdc;
+        padding: 1rem 0.8rem 2rem 0.8rem;
     }
 
     .hero {
-        background: linear-gradient(120deg, #176b38, #55a96c);
-        color: white;
-        padding: 25px;
-        border-radius: 16px;
-        margin-bottom: 20px;
+        padding: 20px;
+        border-radius: 14px;
     }
 
     .hero h1 {
-        color: white;
+        font-size: 27px !important;
     }
 
-    .small-note {
-        color: #56715c;
-        font-size: 14px;
+    [data-testid="stMetric"] {
+        padding: 12px;
     }
-
-    @media (max-width: 640px) {
-        .block-container {
-            padding: 1rem 0.8rem 2rem 0.8rem;
-        }
-
-        .hero {
-            padding: 18px;
-        }
-    }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -194,7 +326,7 @@ def farmer_dropdown(farmers):
 st.markdown("""
 <div class="hero">
     <h1>🌱 AgroPilot AI</h1>
-    <p>Smart Farming Lifecycle Management System</p>
+    <p><b>SMART FARMING LIFECYCLE MANAGEMENT</b></p>
     <p>From Seed to Harvest – Every Day, Every Expense, Every Decision.</p>
 </div>
 """, unsafe_allow_html=True)
@@ -204,13 +336,16 @@ st.markdown("""
 # SIDEBAR
 # ==========================================
 
-st.sidebar.title("🌱 AgroPilot AI")
-st.sidebar.caption("Smart Farming Platform")
+st.sidebar.markdown("# 🌱 AgroPilot AI")
+st.sidebar.caption("SMART FARMING PLATFORM")
+st.sidebar.divider()
 
 language = st.sidebar.selectbox(
-    "Choose Language",
+    "🌐 Choose Language",
     ["English", "Tamil"]
 )
+
+st.sidebar.markdown("### MENU")
 
 menu = st.sidebar.radio(
     "Navigation",
@@ -224,12 +359,13 @@ menu = st.sidebar.radio(
         "Expenses",
         "Investment",
         "Harvest & Profit"
-    ]
+    ],
+    label_visibility="collapsed"
 )
 
 st.sidebar.divider()
-st.sidebar.caption("AgroPilot AI | Smart Farming")
-
+st.sidebar.markdown("🌿 **AgroPilot AI**")
+st.sidebar.caption("Smart Farming | Version 1.0")
 
 if language == "Tamil":
     st.sidebar.info(
@@ -245,7 +381,7 @@ if language == "Tamil":
 if menu == "Dashboard":
 
     st.header("📊 Farm Dashboard")
-    st.write("Your farming activities at a glance.")
+    st.caption("Your farming activities at a glance.")
 
     try:
         farmers = load_farmers()
@@ -259,7 +395,7 @@ if menu == "Dashboard":
         col3.metric("💰 Expense Entries", len(expenses))
 
         st.divider()
-        st.subheader("Recent Registered Crops")
+        st.subheader("🌾 Recent Registered Crops")
 
         if crops:
             st.dataframe(
@@ -270,7 +406,7 @@ if menu == "Dashboard":
         else:
             st.info("No crops registered yet.")
 
-        st.subheader("Recent Expenses")
+        st.subheader("💰 Recent Expenses")
 
         if expenses:
             st.dataframe(
@@ -295,6 +431,7 @@ if menu == "Dashboard":
 elif menu == "Farmers":
 
     st.header("👨‍🌾 Farmer Management")
+    st.caption("Register and manage your farmers.")
 
     with st.form("farmer_form"):
 
@@ -307,7 +444,7 @@ elif menu == "Farmers":
             ["Tamil", "English"]
         )
 
-        submit = st.form_submit_button("Register Farmer")
+        submit = st.form_submit_button("➕ Register Farmer")
 
         if submit:
 
@@ -331,7 +468,7 @@ elif menu == "Farmers":
                     show_api_error(e)
 
     st.divider()
-    st.subheader("Registered Farmers")
+    st.subheader("📋 Registered Farmers")
 
     if st.button("Load Farmers"):
 
@@ -358,6 +495,7 @@ elif menu == "Farmers":
 elif menu == "Crops":
 
     st.header("🌾 Crop Management")
+    st.caption("Register and manage crop details.")
 
     try:
         farmers = load_farmers()
@@ -400,7 +538,7 @@ elif menu == "Crops":
                     step=0.1
                 )
 
-                submit = st.form_submit_button("Register Crop")
+                submit = st.form_submit_button("🌱 Register Crop")
 
                 if submit:
 
@@ -421,7 +559,7 @@ elif menu == "Crops":
                         show_api_error(e)
 
         st.divider()
-        st.subheader("Registered Crops")
+        st.subheader("📋 Registered Crops")
 
         if st.button("Load Crops"):
 
@@ -447,6 +585,7 @@ elif menu == "Crops":
 elif menu == "Growth Tracking":
 
     st.header("🌿 Crop Growth Tracking")
+    st.caption("Monitor crop growth and health records.")
 
     try:
         crops = load_crops()
@@ -482,7 +621,7 @@ elif menu == "Growth Tracking":
 
                 notes = st.text_area("Growth Observations")
 
-                submit = st.form_submit_button("Save Growth Record")
+                submit = st.form_submit_button("💾 Save Growth Record")
 
                 if submit:
 
@@ -503,7 +642,7 @@ elif menu == "Growth Tracking":
                         show_api_error(e)
 
         st.divider()
-        st.subheader("Growth History")
+        st.subheader("📈 Growth History")
 
         if st.button("Load Growth Records"):
 
@@ -529,6 +668,7 @@ elif menu == "Growth Tracking":
 elif menu == "Crop Photo Upload":
 
     st.header("📸 Crop Photo Upload")
+    st.caption("Upload and view your crop photographs.")
 
     try:
         crops = load_crops()
@@ -563,7 +703,7 @@ elif menu == "Crop Photo Upload":
                     use_container_width=True
                 )
 
-            if st.button("Upload Photo"):
+            if st.button("📤 Upload Photo"):
 
                 if uploaded_file is None:
                     st.warning("Please select a photo.")
@@ -630,6 +770,7 @@ elif menu == "Crop Photo Upload":
 elif menu == "AI Recommendation":
 
     st.header("🤖 AgroPilot AI Recommendation")
+    st.caption("Get preliminary suggestions based on crop observations.")
 
     if crop_recommendation is None:
         st.error(
@@ -651,7 +792,7 @@ elif menu == "AI Recommendation":
 
         notes = st.text_area("Crop Observations")
 
-        if st.button("Get Recommendations"):
+        if st.button("🤖 Get Recommendations"):
 
             try:
                 recommendations = crop_recommendation(
@@ -686,6 +827,7 @@ elif menu == "AI Recommendation":
 elif menu == "Expenses":
 
     st.header("💰 Farm Expense Management")
+    st.caption("Track your farming expenses.")
 
     try:
         crops = load_crops()
@@ -729,7 +871,7 @@ elif menu == "Expenses":
 
                 description = st.text_input("Description")
 
-                submit = st.form_submit_button("Add Expense")
+                submit = st.form_submit_button("➕ Add Expense")
 
                 if submit:
 
@@ -750,7 +892,7 @@ elif menu == "Expenses":
                         show_api_error(e)
 
         st.divider()
-        st.subheader("Expense History")
+        st.subheader("📋 Expense History")
 
         if st.button("Load Expenses"):
 
@@ -776,6 +918,7 @@ elif menu == "Expenses":
 elif menu == "Investment":
 
     st.header("💰 Crop Investment Dashboard")
+    st.caption("Review crop investment and expense totals.")
 
     try:
         crops = load_crops()
@@ -822,6 +965,7 @@ elif menu == "Investment":
 elif menu == "Harvest & Profit":
 
     st.header("🌾 Harvest & Profit Management")
+    st.caption("Record harvest details and calculate profit or loss.")
 
     try:
         crops = load_crops()
@@ -858,7 +1002,7 @@ elif menu == "Harvest & Profit":
                     step=1.0
                 )
 
-                submit = st.form_submit_button("Save Harvest")
+                submit = st.form_submit_button("💾 Save Harvest")
 
                 if submit:
 
@@ -877,7 +1021,7 @@ elif menu == "Harvest & Profit":
                         show_api_error(e)
 
             st.divider()
-            st.subheader("Calculate Profit / Loss")
+            st.subheader("📊 Calculate Profit / Loss")
 
             selected_profit_crop = st.selectbox(
                 "Choose Crop",
@@ -926,9 +1070,20 @@ elif menu == "Harvest & Profit":
 
 st.divider()
 
-st.markdown(
-    "<p style='text-align:center;color:#56715c;'>"
-    "🌱 AgroPilot AI | Smart Farming Lifecycle Management"
-    "</p>",
-    unsafe_allow_html=True
-)
+st.markdown("""
+<div style="
+    text-align:center;
+    padding:20px;
+    background:#17271f;
+    border:1px solid #35543d;
+    border-radius:14px;
+">
+    <h4 style="color:#b8f28b;">🌱 AgroPilot AI</h4>
+    <p style="color:#a8c5ad;">
+        Smart Farming Lifecycle Management System
+    </p>
+    <p style="color:#789982;font-size:12px;">
+        From Seed to Harvest
+    </p>
+</div>
+""", unsafe_allow_html=True)
