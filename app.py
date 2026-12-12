@@ -1,7 +1,7 @@
 
 import streamlit as st
 import requests
-from backend.ai_agent import crop_recommendation
+from ai_agent import crop_recommendation
 
 
 st.set_page_config(
