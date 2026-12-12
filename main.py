@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from fastapi.staticfiles import StaticFiles
 
-from backend.models import (
+from models import (
     create_farmer_table,
     update_farmer_table,
     create_crop_table,
